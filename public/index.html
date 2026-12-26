@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Una Promesa de Dios para Ti | Devocional Diario</title>
 
   <!-- SEO básico -->
@@ -46,688 +46,87 @@
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --gold: #c9a84c;
-      --gold-light: #e8c97a;
-      --deep: #1a1033;
-      --mid: #2d1f5e;
-      --soft: #3d2a7a;
-      --text: #f0eaf8;
-      --muted: rgba(240,234,248,0.65);
-      --card: rgba(255,255,255,0.06);
-      --border: rgba(201,168,76,0.25);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--deep);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* ── Background ── */
-    .bg {
-      position: fixed; inset: 0; z-index: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, #3d1f7a 0%, #1a1033 55%, #0d0820 100%);
-    }
-    .bg::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 30%, rgba(201,168,76,0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(100,60,200,0.15) 0%, transparent 50%);
-    }
-    .stars {
-      position: fixed; inset: 0; z-index: 0;
-      background-image:
-        radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
-        radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 45% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 65% 25%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 80% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
-        radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 35% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 55% 75%, rgba(255,255,255,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 70% 90%, rgba(255,255,255,0.4) 0%, transparent 100%);
-    }
-
-    /* ── Page wrapper ── */
-    .page-wrapper {
-      position: relative; z-index: 1;
-      max-width: 1200px; margin: 0 auto;
-      padding: 0 1.5rem 3rem;
-    }
-
-    /* ── Header ── */
-    header {
-      text-align: center;
-      padding: 2.5rem 0 1.8rem;
-    }
-    .cross {
-      display: inline-block;
-      font-size: 2rem; color: var(--gold);
-      margin-bottom: 0.8rem;
-      filter: drop-shadow(0 0 12px rgba(201,168,76,0.5));
-      animation: glow 3s ease-in-out infinite alternate;
-    }
-    @keyframes glow {
-      from { filter: drop-shadow(0 0 8px rgba(201,168,76,0.4)); }
-      to   { filter: drop-shadow(0 0 20px rgba(201,168,76,0.8)); }
-    }
-    header h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
-      background: linear-gradient(135deg, #e8c97a, #fff5d6, #c9a84c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    header p {
-      margin-top: 0.4rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    /* ── Main 2-column grid ── */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    /* ── Author Sidebar (left) ── */
-    .author-sidebar {
-      position: sticky;
-      top: 1.5rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem 1.2rem 1.6rem;
-      text-align: center;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
-    }
-
-    .author-photo-wrap {
-      width: 110px; height: 110px;
-      margin: 0 auto 1.1rem;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: linear-gradient(135deg, var(--mid), var(--soft));
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 0 24px rgba(201,168,76,0.35), 0 4px 16px rgba(0,0,0,0.4);
-    }
-    .author-photo-wrap img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 8%;
-    }
-    .author-initials {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem; font-weight: 600;
-      color: var(--gold-light);
-      line-height: 1;
-    }
-
-    .author-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem; font-weight: 600;
-      color: var(--gold-light);
-      line-height: 1.35;
-      margin-bottom: 0.25rem;
-    }
-    .author-org {
-      font-size: 0.7rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--muted);
-      margin-bottom: 1.5rem;
-      padding: 0.25rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid rgba(201,168,76,0.15);
-      background: rgba(201,168,76,0.05);
-      display: inline-block;
-    }
-
-    .social-divider {
-      font-size: 0.65rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--muted);
-      margin-bottom: 0.8rem;
-      opacity: 0.6;
-    }
-
-    .social-links {
-      display: flex; flex-direction: column; gap: 0.55rem;
-    }
-    .social-link {
-      display: flex; align-items: center; gap: 0.7rem;
-      padding: 0.55rem 0.9rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      color: var(--muted); font-size: 0.82rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .social-link:hover {
-      border-color: rgba(201,168,76,0.4);
-      background: rgba(201,168,76,0.08);
-      color: var(--gold-light);
-      transform: translateX(3px);
-    }
-    .social-link .s-icon {
-      width: 24px; height: 24px;
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; overflow: hidden;
-    }
-    .social-link .s-icon svg { width: 20px; height: 20px; display: block; }
-    .social-link .s-label { font-size: 0.8rem; }
-
-    /* ── Promise area (center) ── */
-    .promise-area { max-width: 780px; }
-
-    /* ── Date badge + audio ── */
-    .promise-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.8rem; flex-wrap: wrap;
-      margin-bottom: 1.2rem;
-    }
-    .date-badge {
-      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-      width: fit-content;
-      padding: 0.4rem 1.1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(201,168,76,0.08);
-      font-size: 0.8rem;
-      color: var(--gold-light);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .audio-btn {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.45rem 1.1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(100,60,200,0.18));
-      color: var(--gold-light);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem; font-weight: 500;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .audio-btn:hover {
-      background: linear-gradient(135deg, rgba(201,168,76,0.3), rgba(100,60,200,0.3));
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-    .audio-btn.playing {
-      border-color: var(--gold);
-      box-shadow: 0 0 16px rgba(201,168,76,0.35);
-    }
-    .audio-btn.playing .audio-icon { animation: audioPulse 1.2s ease-in-out infinite; }
-    @keyframes audioPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.6; transform: scale(1.15); }
-    }
-    .audio-icon { font-size: 1rem; line-height: 1; }
-
-    /* ── Promise Card ── */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.8rem 1.8rem 1.6rem;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.07);
-    }
-    .card-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.25rem, 3vw, 1.55rem);
-      font-weight: 600;
-      color: var(--gold-light);
-      line-height: 1.3;
-      margin-bottom: 1.2rem;
-    }
-    .verse-block {
-      position: relative;
-      background: rgba(201,168,76,0.07);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 12px 12px 0;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1.2rem;
-    }
-    .verse-block::before {
-      content: '\201C';
-      position: absolute; top: -8px; left: 8px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3rem; line-height: 1;
-      color: var(--gold); opacity: 0.5;
-    }
-    .verse-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem; font-style: italic;
-      line-height: 1.6; color: var(--text);
-    }
-    .body-text {
-      font-size: 0.88rem; line-height: 1.75; color: var(--muted);
-    }
-    .body-text p { margin-bottom: 0.8rem; }
-    .accion-block, .oracion-block {
-      margin-top: 1.2rem; padding: 0.9rem 1.1rem;
-      border-radius: 12px; font-size: 0.85rem; line-height: 1.65;
-    }
-    .accion-block {
-      background: rgba(100,60,200,0.15);
-      border: 1px solid rgba(100,60,200,0.25);
-    }
-    .accion-block strong, .oracion-block strong {
-      display: block; margin-bottom: 0.3rem;
-      font-size: 0.75rem; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--gold);
-    }
-    .oracion-block {
-      background: rgba(201,168,76,0.06);
-      border: 1px solid var(--border);
-      font-style: italic; color: var(--muted);
-    }
-    .autoria-block {
-      margin-top: 1.2rem;
-      text-align: right;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 0.92rem;
-      color: var(--gold-light);
-      opacity: 0.85;
-    }
-
-    /* ── No promise ── */
-    .no-promise { text-align: center; padding: 2.5rem 1.5rem; }
-    .no-promise .icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
-    .no-promise h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem; color: var(--gold-light); margin-bottom: 0.5rem;
-    }
-    .no-promise p { font-size: 0.88rem; color: var(--muted); }
-
-    /* ── Chat Sidebar (right) ── */
-    .bosquejos-sidebar {
-      position: sticky; top: 1.5rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.5rem 1.3rem 1.3rem;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
-      display: flex; flex-direction: column; gap: 0.85rem;
-    }
-    .bosquejos-header {
-      display: flex; align-items: center; gap: 1.2rem;
-      margin-bottom: 1.4rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .bosquejos-logos {
-      display: flex; align-items: center; gap: 0.7rem; flex-shrink: 0;
-    }
-    .bsec-icon { font-size: 2rem; line-height: 1; }
-    .bosquejos-header-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem; font-weight: 600;
-      color: var(--gold-light);
-    }
-    .bosquejos-header-sub {
-      font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem;
-    }
-    .bosquejos-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    .bosquejo-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem 1.3rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex; flex-direction: column; gap: 0.5rem;
-      position: relative; overflow: hidden;
-    }
-    .bosquejo-card::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
-      opacity: 0; transition: opacity 0.2s;
-      pointer-events: none;
-    }
-    .bosquejo-card:hover::before { opacity: 1; }
-    .bosquejo-card:hover {
-      border-color: rgba(201,168,76,0.45);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .bosquejo-card.disabled {
-      opacity: 0.45; cursor: default;
-    }
-    .bosquejo-card.disabled:hover {
-      border-color: var(--border); transform: none; box-shadow: none;
-    }
-    .bcard-icon { font-size: 1.8rem; margin-bottom: 0.2rem; }
-    .bcard-badge {
-      display: inline-block;
-      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--gold); padding: 0.2rem 0.7rem;
-      border-radius: 999px; border: 1px solid rgba(201,168,76,0.3);
-      background: rgba(201,168,76,0.08); width: fit-content;
-    }
-    .bcard-lesson {
-      font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem;
-    }
-    .bcard-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem; font-weight: 600; color: var(--text);
-      line-height: 1.3;
-    }
-    .bcard-actions {
-      display: flex; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap;
-      position: relative; z-index: 1;
-    }
-    .bcard-btn {
-      flex: 1; min-width: 110px;
-      padding: 0.5rem 0.7rem;
-      border-radius: 8px; border: none; cursor: pointer;
-      font-size: 0.76rem; font-weight: 500; letter-spacing: 0.02em;
-      display: flex; align-items: center; justify-content: center; gap: 0.35rem;
-      transition: all 0.2s;
-    }
-    .bcard-btn.pdf {
-      background: rgba(201,168,76,0.18); color: var(--gold);
-      border: 1px solid rgba(201,168,76,0.35);
-    }
-    .bcard-btn.pdf:hover { background: rgba(201,168,76,0.3); transform: translateY(-1px); }
-    .bcard-btn.ppt {
-      background: rgba(255,100,60,0.15); color: #ff9966;
-      border: 1px solid rgba(255,100,60,0.3);
-    }
-    .bcard-btn.ppt:hover { background: rgba(255,100,60,0.28); transform: translateY(-1px); }
-    .bcard-btn.ppt.unavailable {
-      opacity: 0.35; cursor: not-allowed; pointer-events: none;
-    }
-
-    /* ── Bosquejo Modal ── */
-    .bosquejo-overlay {
-      display: none;
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(10,5,25,0.85);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      padding: 1rem;
-      overflow-y: auto;
-    }
-    .bosquejo-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
-    .bosquejo-modal {
-      background: #1e1540;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      width: 100%; max-width: 900px;
-      margin: auto;
-      overflow: hidden;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.7);
-      animation: modalIn 0.25s ease;
-    }
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .bmodal-header {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      padding: 1.5rem 1.8rem 1.2rem;
-      border-bottom: 1px solid var(--border);
-      gap: 1rem;
-    }
-    .bmodal-badge {
-      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 0.4rem;
-    }
-    .bmodal-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem; font-weight: 600; color: var(--gold-light);
-    }
-    .bmodal-date {
-      font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem;
-    }
-    .bmodal-close {
-      background: rgba(255,255,255,0.07); border: 1px solid var(--border);
-      border-radius: 8px; color: var(--muted); cursor: pointer;
-      font-size: 1rem; width: 34px; height: 34px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: all 0.15s;
-    }
-    .bmodal-close:hover { background: rgba(255,255,255,0.12); color: var(--text); }
-    .bmodal-actions {
-      display: flex; gap: 0.7rem;
-      padding: 1rem 1.8rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .bmodal-btn {
-      display: flex; align-items: center; gap: 0.5rem;
-      padding: 0.6rem 1.2rem;
-      border-radius: 10px; border: 1px solid var(--border);
-      font-size: 0.82rem; text-decoration: none; cursor: pointer;
-      transition: all 0.15s; font-family: 'Inter', sans-serif;
-    }
-    .bmodal-btn.pdf {
-      background: rgba(220,50,50,0.12); border-color: rgba(220,50,50,0.3);
-      color: #ff8a8a;
-    }
-    .bmodal-btn.pdf:hover { background: rgba(220,50,50,0.2); }
-    .bmodal-btn.ppt {
-      background: rgba(200,90,30,0.12); border-color: rgba(200,90,30,0.3);
-      color: #ffb07a;
-    }
-    .bmodal-btn.ppt:hover { background: rgba(200,90,30,0.22); }
-    .bmodal-btn.ppt.unavailable { opacity: 0.35; cursor: default; pointer-events: none; }
-
-    /* ── Language Toggle ── */
-    .lang-toggle {
-      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-      margin-top: 0.9rem;
-    }
-    .lang-btn {
-      padding: 0.28rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.76rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      letter-spacing: 0.04em;
-    }
-    .lang-btn.active {
-      background: rgba(201,168,76,0.15);
-      border-color: rgba(201,168,76,0.5);
-      color: var(--gold-light);
-      font-weight: 500;
-    }
-    .lang-btn:hover:not(.active) {
-      border-color: rgba(201,168,76,0.3);
-      color: var(--text);
-    }
-
-    .bmodal-viewer {
-      width: 100%; height: 70vh; min-height: 480px;
-      background: #fff;
-    }
-    .bmodal-viewer iframe {
-      width: 100%; height: 100%; border: none; display: block;
-    }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      margin-top: 2.5rem;
-      font-size: 0.73rem; color: rgba(240,234,248,0.3);
-    }
-    footer .author {
-      color: rgba(201,168,76,0.45);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.3rem;
-    }
-
-    /* ── Responsive: Tablet ── */
-    @media (max-width: 950px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto;
-      }
-      .author-sidebar {
-        grid-column: 1 / -1;
-        display: flex; align-items: center; gap: 1.5rem;
-        text-align: left; padding: 1.2rem 1.5rem;
-        position: static;
-      }
-      .author-photo-wrap { width: 80px; height: 80px; flex-shrink: 0; }
-      .author-initials { font-size: 1.8rem; }
-      .author-info { flex: 1; }
-      .social-links { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
-      .social-link { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
-      .s-label { display: none; }
-      .social-link { justify-content: center; }
-      .s-icon { width: 26px; height: 26px; }
-      .author-org { margin-bottom: 0.6rem; }
-      .promise-area { grid-column: 1; }
-    }
-
-    /* ── Responsive: Mobile ── */
-    @media (max-width: 640px) {
-      .main-grid { grid-template-columns: 1fr; }
-      .author-sidebar {
-        grid-column: 1;
-        flex-direction: column; text-align: center;
-      }
-      .author-info { width: 100%; }
-      .social-links { flex-direction: column; }
-      .s-label { display: inline; }
-      .promise-area { grid-column: 1; }
-    }
-
-    @media (max-width: 500px) {
-      .page-wrapper { padding: 0 1rem 2rem; }
-      header { padding: 1.8rem 0 1.2rem; }
-      .card { padding: 1.4rem 1.1rem; }
-      .bosquejos-section { padding: 1.3rem 1.2rem; }
-      .bosquejos-grid { grid-template-columns: 1fr; }
-      .bmodal-actions { flex-wrap: wrap; }
-      .bmodal-viewer { height: 60vh; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet" />
+<style>
+:root{--g:#f3c969;--g2:#ffe7ae;--d:#0b1a2c;--ink:#1d2430;--soft:#5a6473;--paper:#fffdf8;--gold:#8a5a08;--f:1;
+--dis:'Cormorant Garamond',Georgia,serif;--read:'Literata',Georgia,serif;--ui:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}html{-webkit-text-size-adjust:100%;background:var(--d)}
+body{background:var(--d);color:#fff;font:400 16px/1.55 var(--ui);overflow-x:clip}
+button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:150px}
+.pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hero .pic{animation:mover 40s ease-in-out infinite alternate}@keyframes mover{to{transform:scale(1.09)}}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#0008,#0000 22%,#0000 62%,color-mix(in srgb,var(--d) 80%,#0000) 90%,var(--d)),radial-gradient(ellipse 66% 52% at 50% 50%,#000000a6,#0003 75%,#0002)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:11px;font:600 clamp(19px,2.2vw,25px)/1.1 var(--dis);color:var(--g2)}
+.brand svg{width:26px;height:26px;fill:var(--g);flex:none}
+.langs{display:flex;gap:2px;background:#0006;border-radius:24px;padding:3px}.lang-btn{min-width:44px;min-height:42px;border:0;border-radius:21px;background:none;font-weight:600;font-size:14px}.lang-btn.active{background:var(--g);color:#22180a}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:28px}
+.date{font-weight:500;font-size:17px;color:#fff;text-shadow:0 1px 10px #000a}
+h1{font:600 clamp(42px,7.4vw,96px)/.98 var(--dis);letter-spacing:-.012em;max-width:12em;margin-block:14px 24px;text-wrap:balance;color:var(--g2);background:linear-gradient(#fffaf0,var(--g) 115%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em;filter:drop-shadow(0 3px 18px #0009)}
+.verse{font:italic 500 clamp(21px,2.3vw,30px)/1.36 var(--dis);max-width:31em;text-wrap:pretty;text-shadow:0 1px 14px #000c}.verse.long{font-size:clamp(19px,1.8vw,23px)}
+.cite{margin-top:12px;font-weight:600;color:var(--g);text-shadow:0 1px 8px #000c}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:26px;border:1.5px solid #fff9;background:#0007;font-weight:600}.btn svg{width:20px;height:20px;fill:currentColor}
+.btn.main{background:linear-gradient(#ffe09a,#eeb94c);border-color:#0000;color:#22180a}.btn:hover{filter:brightness(1.12)}
+.book{position:relative;z-index:1;margin-top:-110px;display:grid;grid-template-columns:250px minmax(0,1fr);border-radius:22px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px #0009}
+.side{background:color-mix(in srgb,var(--d) 86%,#fff);color:#fff;padding:36px 18px;text-align:center}
+.face{width:148px;height:148px;border-radius:50%;object-fit:cover;object-position:center 8%;border:3px solid var(--g);box-shadow:0 8px 30px #0008}
+.side strong{display:block;font:600 22px/1.15 var(--dis);white-space:nowrap;color:var(--g2);margin-top:18px}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 30px}.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffff1c}.social a:hover{background:var(--g);color:#22180a}.social svg{width:19px;height:19px;fill:currentColor}
+.side h2{font:500 15px/1.3 var(--ui);color:#ffffffc4;margin:22px 0 9px}.row{display:flex;gap:8px}
+.sq{flex:1;min-height:46px;border-radius:12px;border:1.5px solid #ffffff4d;background:none;font-weight:600;font-size:15px;padding:0 6px}.sq:hover:not(:disabled){border-color:var(--g);color:var(--g)}.sq:disabled{opacity:.35;cursor:default}
+article{padding:clamp(30px,5vw,64px) clamp(22px,5.4vw,72px)}
+.txt{font:400 calc(18.5px*var(--f))/1.72 var(--read);max-width:37em}.txt p+p{margin-top:1.1em}
+.txt p:first-child::first-letter{font:600 4.1em/.78 var(--dis);float:left;padding:.07em .1em 0 0;color:var(--gold)}
+.txt .gift{font:600 calc(clamp(25px,2.7vw,34px)*var(--f))/1.24 var(--dis);color:var(--gold);text-align:center;text-wrap:balance;padding:30px 8px;margin-block:1.1em;border-block:1.5px solid #e3cf9f}
+.do{max-width:37em;margin-top:38px;border-radius:18px;padding:26px 30px;background:linear-gradient(120deg,#ffe6a8,#f4c866);color:#2a1d05}
+.do h2{font:600 28px/1.1 var(--dis);margin-bottom:8px}.do p{font:400 calc(18px*var(--f))/1.62 var(--read)}
+.note{background:#f4ead2;border-radius:12px;padding:12px 16px;margin-bottom:22px}
+.pray{position:relative;isolation:isolate;overflow:hidden;margin-top:72px;padding:clamp(72px,11vw,150px) 20px;text-align:center}
+.pray::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--d),#0007 30%,#0007 70%,var(--d))}
+.pray h2{font:600 clamp(32px,4vw,48px)/1.1 var(--dis);color:var(--g2);margin-bottom:18px}
+.pray p{font:italic 500 calc(clamp(22px,2.4vw,30px)*var(--f))/1.42 var(--dis);max-width:30em;margin-inline:auto;text-wrap:pretty;text-shadow:0 1px 14px #000c}
+.sign{margin-top:26px;color:var(--g)}
+.trip{padding-block:20px 56px}.trip h2{font:600 clamp(30px,3.6vw,44px)/1.1 var(--dis);color:var(--g2)}.trip>p{color:#ffffffc9;margin-block:8px 24px}
+.side .social{gap:5px}.side .social a{width:40px;height:40px}.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.m{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#fff2;color:#fff;text-align:left}.m img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.m:hover:not(:disabled) img{transform:scale(1.07)}.m:disabled{cursor:default}
+.m span{position:absolute;inset:auto 0 0;padding:44px 12px 12px;background:linear-gradient(#0000,#000d);font-size:13px;line-height:1.3}.m b{display:block;font:600 23px/1.1 var(--dis)}
+.m.now{outline:3px solid var(--g);outline-offset:2px}
+footer{padding:22px 20px 34px;text-align:center;font-size:14px;color:#ffffffb8}footer a{color:var(--g)}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}article{order:-1}.months{grid-template-columns:repeat(3,minmax(0,1fr))}.side .tools{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
+@media(max-width:600px){.in{width:calc(100% - 24px)}.brand{font-size:18px;gap:8px}.brand svg{width:20px;height:20px}.top{padding-block:12px}.hero{padding-bottom:130px}.m b{font-size:19px}.m span{padding:36px 9px 9px}.months{gap:8px}.btn{padding:0 20px}.do{padding:22px}article{padding-inline:20px}.side .tools{grid-template-columns:minmax(0,1fr)}.side .tools .row{max-width:300px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div class="bg"></div>
-<div class="stars"></div>
-
-<div class="page-wrapper">
-
-  <!-- Header -->
-  <header>
-    <div class="cross">✦</div>
-    <h1 id="header-title">Una Promesa de Dios para Ti</h1>
-    <p id="header-subtitle">Devocional Diario</p>
-    <div class="lang-toggle">
-      <button class="lang-btn active" data-lang="es" onclick="setLang('es')">🇪🇸 ES</button>
-      <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">🇧🇷 PT</button>
+<header class="hero">
+  <img class="pic" id="pic" alt="" fetchpriority="high"/>
+  <div class="in top"><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.300 7.500 4.500 10.700 12 12-7.500 1.300-10.700 4.500-12 12-1.300-7.500-4.500-10.700-12-12C7.500 10.700 10.700 7.500 12 0Z"/></svg><span id="header-title">Una Promesa de Dios para Ti</span></div>
+    <div class="langs"><button class="lang-btn active" data-lang="es" onclick="setLang('es')" aria-label="Español">ES</button><button class="lang-btn" data-lang="pt" onclick="setLang('pt')" aria-label="Português">PT</button></div></div>
+  <div class="in mid">
+    <div class="date" id="today-label">&nbsp;</div><h1 id="p-title">Cargando tu promesa…</h1>
+    <blockquote class="verse" id="verse"></blockquote><div class="cite" id="p-ref"></div>
+    <div class="acts">
+      <button class="btn main audio-btn" id="audio-btn" onclick="toggleAudio()"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="audio-icon" d="M7 4.5v15l12.5-7.5z"/></svg><span id="audio-label">Escuchar</span></button>
+      <button class="btn" onclick="share()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v4C6.500 9.700 3.600 14 3 19c2.400-3.300 5.600-4.700 10-4.700V19l8-7z"/></svg><span id="share-label">Compartir</span></button>
     </div>
-  </header>
-
-  <!-- Main 3-column grid -->
-  <div class="main-grid">
-
-    <!-- ── LEFT: Author Sidebar ── -->
-    <aside class="author-sidebar">
-      <div class="author-photo-wrap" id="author-photo-wrap">
-        <img src="./foto-tito.png" alt="Dr. Tito Goicochea M." />
-      </div>
-      <div class="author-info">
-        <div class="author-name">Dr. Tito Goicochea M.</div>
-        <div class="author-org">NEED DSA</div>
-
-        <div class="social-divider" id="sigueme-label">Sígueme en</div>
-        <div class="social-links">
-          <a href="https://www.facebook.com/titogoicocheam/" target="_blank" rel="noopener" class="social-link fb">
-            <span class="s-icon"><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
-            <span class="s-label">Facebook</span>
-          </a>
-          <a href="https://linkedin.com/in/tito-goicochea-66972437" target="_blank" rel="noopener" class="social-link li">
-            <span class="s-icon"><svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
-            <span class="s-label">LinkedIn</span>
-          </a>
-          <a href="https://www.instagram.com/titogoicocheam/" target="_blank" rel="noopener" class="social-link ig">
-            <span class="s-icon"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path fill="url(#ig-grad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></span>
-            <span class="s-label">Instagram</span>
-          </a>
-          <a href="https://www.tiktok.com/@titogoicocheam" target="_blank" rel="noopener" class="social-link tt">
-            <span class="s-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.16 8.16 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"/></svg></span>
-            <span class="s-label">TikTok</span>
-          </a>
-          <a href="https://wa.me/51997573603" target="_blank" rel="noopener" class="social-link wa">
-            <span class="s-icon"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
-            <span class="s-label">+51 997 573 603</span>
-          </a>
-        </div>
-      </div>
-    </aside>
-
-    <!-- ── CENTER: Promise ── -->
-    <main class="promise-area">
-      <div class="promise-topbar">
-        <div class="date-badge" id="date-badge">
-          <span>📅</span>
-          <span id="today-label">Cargando...</span>
-        </div>
-        <button class="audio-btn" id="audio-btn" onclick="toggleAudio()" aria-label="Escuchar devocional">
-          <span class="audio-icon" id="audio-icon">🔊</span>
-          <span id="audio-label">Escuchar</span>
-        </button>
-      </div>
-
-      <div class="card" id="promise-card">
-        <div class="no-promise">
-          <div class="icon">✦</div>
-          <h3>Cargando tu promesa...</h3>
-        </div>
-      </div>
-    </main>
-
-  </div><!-- /main-grid -->
-
-  <footer>
-    <p class="author">✦ Dr. Tito Goicochea M. · NEED DSA ✦</p>
-    <p id="footer-msg">Hecho con ❤️ para tu crecimiento espiritual</p>
-  </footer>
-
-</div><!-- /page-wrapper -->
-
+  </div>
+</header>
+<main class="in book" id="book">
+  <aside class="side"><img class="face" src="./foto-tito.png" alt="Dr. Tito Goicochea M." width="148" height="148"/><strong>Dr. Tito Goicochea M.</strong>
+    <nav class="social" aria-label="Redes sociales"><a href="https://www.facebook.com/titogoicocheam/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://linkedin.com/in/tito-goicochea-66972437" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.instagram.com/titogoicocheam/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://www.tiktok.com/@titogoicocheam" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.16 8.16 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"/></svg></a><a href="https://wa.me/51997573603" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a></nav>
+    <div class="tools"><div><h2 id="nav-h"></h2><div class="row"><button class="sq" id="prev" onclick="go(-1)"></button><button class="sq" id="next" onclick="go(1)"></button></div></div>
+    <div><h2 id="size-h"></h2><div class="row"><button class="sq" id="f-less" onclick="size(-1)">A−</button><button class="sq" id="f-more" style="font-size:20px" onclick="size(1)">A+</button></div></div></div>
+  </aside>
+  <article><div id="promise-card"></div><section class="do"><h2 id="do-h"></h2><p id="do-p"></p></section></article>
+</main>
+<section class="pray"><img class="pic" id="pic2" alt="" loading="lazy"/><h2 id="pray-h"></h2><p id="pray-p"></p><div class="sign" id="sign"></div></section>
+<section class="in trip"><h2 id="year-h"></h2><p id="year-p"></p><div class="months" id="year"></div></section>
+<footer><span id="footer-msg"></span><br/><span id="credit"></span></footer>
 <script>
 // ─── Idioma & i18n ───────────────────────────────────────────────
 let currentLang = sessionStorage.getItem('lang') || 'es';
@@ -834,7 +233,6 @@ function applyLangUI() {
   const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   setText('header-title',        L('title'));
   setText('header-subtitle',     L('subtitle'));
-  setText('sigueme-label',       L('sigueme_label'));
   setText('counselor-title',     L('counselor_title'));
   setText('counselor-sub',       L('counselor_sub'));
   setText('footer-msg',          L('footer_msg'));
@@ -863,19 +261,11 @@ let promesas_pt = {};
 let todayPromise = null;
 const ptCache = {};
 
-function getTodayKey() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
 function formatDate(key) {
   const [y, m, d] = key.split('-');
   const months = MONTHS[currentLang];
   const month = months[parseInt(m) - 1];
-  return `${parseInt(d)} de ${month.charAt(0).toUpperCase() + month.slice(1)} de ${y}`;
+  return `${parseInt(d)} de ${month} de ${y}`;
 }
 
 // ─── Load Promises ────────────────────────────────────────────────
@@ -893,6 +283,8 @@ async function loadPromesas() {
     if (resPt.status === 'fulfilled' && resPt.value.ok) {
       promesas_pt = await resPt.value.json();
     }
+    const pedido = new URLSearchParams(location.search).get('dia');
+    if (pedido && canSee(pedido) && pedido !== realToday()) viewKey = pedido;
     renderToday();
   } catch (e) {
     showError(L('error_load'));
@@ -904,45 +296,92 @@ function getPromiseForLang(key) {
   return promesas[key] || null;
 }
 
-function renderToday() {
-  if (typeof stopAudio === 'function') stopAudio();
-  const key = getTodayKey();
-  document.getElementById('today-label').textContent = formatDate(key);
-  todayPromise = promesas[key] || null;
+// ─── Diseño 2027 ─────────────────────────────────────────────────
+const X = {
+  es:{accion:'Acción del día',oracion:'Tu oración',share:'Compartir',size:'Tamaño de letra',nav:'Otros días',prev:'Anterior',next:'Siguiente',year:'Un año por toda la Biblia',viaje:'De Génesis a Apocalipsis, un paisaje para cada mes.',foto:'Fotografía',dia:(n,t)=>`Día ${n} de ${t}`,sign:'Con aprecio, tu amigo Tito Goicochea M.',less:'Letra más pequeña',more:'Letra más grande',copied:'Enlace copiado'},
+  pt:{accion:'Ação do dia',oracion:'Sua oração',share:'Compartilhar',size:'Tamanho da letra',nav:'Outros dias',prev:'Anterior',next:'Próximo',year:'Um ano por toda a Bíblia',viaje:'De Gênesis a Apocalipse, uma paisagem para cada mês.',foto:'Fotografia',dia:(n,t)=>`Dia ${n} de ${t}`,sign:'Com apreço, seu amigo Tito Goicochea M.',less:'Letra menor',more:'Letra maior',copied:'Link copiado',nota:'A tradução deste texto está em preparação. Por enquanto, leia-o em espanhol.'}
+};
+// Fotografías de Unsplash (licencia libre): foto, autor, encuadre, color de fondo, tramo de la Biblia
+const FOTOS = [
+ ['1641354113883-4a8304cb4608','zensunni','50% 45%','#0c1826','Génesis a Deuteronomio','Gênesis a Deuteronômio'],
+ ['1795116164861-03e8d0134e08','marekpiwnicki','50% 50%','#21180d','Deuteronomio a Job','Deuteronômio a Jó'],
+ ['1783442320389-5c3bac2644bb','fotodruk','50% 60%','#16221a','Job y Salmos','Jó e Salmos'],
+ ['1600245892018-3826141b0822','michaelheld','50% 50%','#1a1f0c','Salmos y Proverbios','Salmos e Provérbios'],
+ ['1778215415028-134081f100bd','mt_fujifilm','50% 60%','#22201a','Proverbios a Isaías','Provérbios a Isaías'],
+ ['1730273852412-0357b6d20ed3','muenningmedia','50% 60%','#2a150c','Isaías y Jeremías','Isaías e Jeremias'],
+ ['1552150949-db4dfd31ccc6','davidboca','50% 70%','#291914','Jeremías a Abdías','Jeremias a Obadias'],
+ ['1619233651146-7364c945c3ee','photoholgic','50% 60%','#0c2831','Jonás a Mateo','Jonas a Mateus'],
+ ['1598209292386-3be9c519290a','dominikhofbauer','60% 60%','#170f1f','Mateo a Juan','Mateus a João'],
+ ['1558241665-89718b74c89c','timmossholder','50% 50%','#2a1013','Juan a Romanos','João a Romanos'],
+ ['1601319639242-eda416f4e687','danaward','50% 60%','#1a2529','1 Corintios a Hebreos','1 Coríntios a Hebreus'],
+ ['1707218526479-91d005196060','liu_jiawei','40% 40%','#171005','Hebreos a Apocalipsis','Hebreus a Apocalipse']];
+const foto = (i, w) => window.FOTO_LOCAL ? `./fotos/${i+1}.jpg` : `https://images.unsplash.com/photo-${FOTOS[i][0]}?auto=format&fit=crop&w=${w}&q=78`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T = k => (X[currentLang] || X.es)[k];
+const toKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const toDate = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d, 12); };
+function realToday() { return toKey(new Date()); }
+const canSee = k => !!promesas[k] && (window.VISTA_PREVIA || k <= realToday());
+let viewKey = null;
+function getTodayKey() { return viewKey || realToday(); }
 
-  const card = document.getElementById('promise-card');
-  const p = getPromiseForLang(key);
-
-  if (!p) {
-    card.innerHTML = `
-      <div class="no-promise">
-        <div class="icon">🌿</div>
-        <h3>${L('promise_coming')}</h3>
-        <p>${L('promise_not_pub')}</p>
-      </div>`;
-    return;
-  }
-
-  const verseClean = (p.verse || '').replace(/^[«""]|[»""]$/g, '');
-  const bodyParas = (p.body || '').split('\n\n')
-    .filter(s => s.trim())
-    .map(s => `<p>${s.trim()}</p>`)
-    .join('');
-  const accionText = (p.accion || '').replace(/^Acción del día:\s*/i, '').replace(/^Ação do dia:\s*/i, '');
-  const oracionText = (p.oracion || '').replace(/^Tu oración:\s*/i, '').replace(/^Sua oração:\s*/i, '');
-
-  card.innerHTML = `
-    <div class="card-title">${p.title}</div>
-    <div class="verse-block"><div class="verse-text">${verseClean}</div></div>
-    <div class="body-text">${bodyParas}</div>
-    ${accionText ? `<div class="accion-block"><strong>${L('accion_label')}</strong>${accionText}</div>` : ''}
-    ${oracionText ? `<div class="oracion-block"><strong>${L('oracion_label')}</strong>${oracionText}</div>` : ''}
-    <div class="autoria-block">${currentLang === 'pt' ? 'Com apreço seu amigo Tito Goicochea M.' : 'Con aprecio tu amigo Tito Goicochea M.'}</div>
-  `;
+function splitVerse(v) {
+  let m = v.match(/^([\s\S]*?)\s*\(([^()]*(?:RVR|ARA|ARC|NVI|NAA)[^()]*)\)\s*\.?$/) || v.match(/^["«“]([\s\S]*)["»”]\s*\.?\s*[-–—]?\s*(.+)$/)
+    || v.match(/^([\s\S]+?)\s*[-–—]?\s*\(?((?:[1-3]\s+)?\p{Lu}\p{Ll}+(?:\s+d[aeo]s?\s+\p{Lu}\p{Ll}+)?\s+\d+(?::\d[\d\-–:, ]*)?(?:[ ,]*\(?[A-Z]{2,4}\d*\)?)?)\)?\.?$/u);
+  return m ? [m[1].replace(/^["«“]|["»”]$/g,''), m[2]] : [v.replace(/^["«“]|["»”]$/g,''), ''];
 }
+function dayOfYear(k) { const d = toDate(k), y = d.getFullYear(), a = new Date(y,0,1,12); return [Math.round((d-a)/864e5)+1, Math.round((new Date(y+1,0,1,12)-a)/864e5)]; }
 
-function showError(msg) {
-  document.getElementById('promise-card').innerHTML = `<div class="no-promise"><div class="icon">⚠️</div><h3>Error</h3><p>${msg}</p></div>`;
+function setPic(id, m, w) {
+  const el = $(id), url = foto(m, w); if (el.dataset.u === url) return;
+  el.dataset.u = url; 
+  el.style.objectPosition = FOTOS[m][2]; el.src = url;
+}
+function paint(key) {
+  const [y,mm] = key.split('-'), m = +mm-1, [n,t] = dayOfYear(key), st = document.documentElement.style;
+  st.setProperty('--d', FOTOS[m][3]);
+  const w = Math.min(2400, Math.ceil(Math.max(innerWidth, innerHeight*1.5) * Math.min(devicePixelRatio || 1, 1.5) / 400) * 400);
+  setPic('pic', m, w); setPic('pic2', m, w);
+  $('year-p').textContent = T('dia')(n,t) + '. ' + T('viaje');
+  $('year').innerHTML = FOTOS.map((f,i) => { const k = `${y}-${String(i+1).padStart(2,'0')}-01`, nom = MONTHS[currentLang][i];
+    return `<button class="m${i===m?' now':''}" ${canSee(k)?'':'disabled'} onclick="ir('${k}')"><img src="${foto(i,400)}" alt="" loading="lazy"/><span><b>${nom[0].toUpperCase()+nom.slice(1)}</b>${y >= '2027' ? f[currentLang==='pt'?5:4] : ''}</span></button>`; }).join('');
+  const u = FOTOS[m][1]; $('credit').innerHTML = `${T('foto')}: <a href="https://unsplash.com/@${u}" target="_blank" rel="noopener">@${u}</a>, Unsplash`;
+}
+function ir(k) { if (!canSee(k)) return; viewKey = k === realToday() ? null : k; renderToday(); scrollTo(0,0); }
+
+function renderToday() {
+  stopAudio();
+  const key = getTodayKey(), p = getPromiseForLang(key);
+  todayPromise = promesas[key] || null;
+  paint(key);
+  $('today-label').textContent = formatDate(key);
+  $('sign').textContent = T('sign');
+  [['size-h','size'],['nav-h','nav'],['year-h','year'],['prev','prev'],['next','next'],['share-label','share'],['do-h','accion'],['pray-h','oracion']].forEach(([i,k]) => $(i).textContent = T(k));
+  $('f-less').setAttribute('aria-label', T('less')); $('f-more').setAttribute('aria-label', T('more'));
+  const near = s => { const d = toDate(key); d.setDate(d.getDate()+s); return toKey(d); };
+  $('prev').disabled = !canSee(near(-1)); $('next').disabled = !canSee(near(1));
+  document.querySelector('.pray').style.display = p ? '' : 'none'; $('book').style.display = p ? '' : 'none';
+  if (!p) { $('p-title').textContent = L('promise_coming'); $('p-ref').textContent = ''; $('verse').textContent = ''; $('promise-card').innerHTML = ''; return; }
+  const [v, ref] = splitVerse((p.verse || '').replace(/<[^>]+>/g, '').trim());
+  $('p-title').textContent = p.title; $('p-ref').textContent = ref; $('verse').textContent = `«${v}»`; $('verse').classList.toggle('long', v.length > 210);
+  const paras = (p.body || '').split('\n\n').filter(s => s.trim()).map(s => `<p${/^(Hoy, Dios te|Hoje, Deus te)/.test(s.trim()) ? ' class="gift"' : ''}>${esc(s.trim())}</p>`).join('');
+  const falta = currentLang === 'pt' && !promesas_pt[key] ? `<p class="note" lang="pt-BR">${X.pt.nota}</p>` : '';
+  $('promise-card').innerHTML = `${falta}<div class="txt">${paras}</div>`;
+  const put = (h, id, t) => { $(id).textContent = t; $(id).parentNode.style.display = t ? '' : 'none'; };
+  put('', 'do-p', (p.accion || '').replace(/^(Acción del día|Ação do dia):\s*/i, ''));
+  put('', 'pray-p', (p.oracion || '').replace(/^(Tu oración|Sua oração):\s*/i, ''));
+}
+function showError(msg) { paint(getTodayKey()); $('p-title').textContent = msg; $('book').style.display = document.querySelector('.pray').style.display = 'none'; }
+
+function go(s) { const d = toDate(getTodayKey()); d.setDate(d.getDate()+s); const k = toKey(d); if (!canSee(k)) return; viewKey = k === realToday() ? null : k; renderToday(); scrollTo(0,0); }
+let fs = 1; try { fs = +localStorage.getItem('letra') || 1; } catch (e) {}
+function size(s) { fs = Math.min(1.5, Math.max(.9, Math.round((fs + s*.1)*10)/10)); document.documentElement.style.setProperty('--f', fs); $('f-less').disabled = fs <= .9; $('f-more').disabled = fs >= 1.5; try { localStorage.setItem('letra', fs); } catch (e) {} }
+async function share() {
+  const p = getPromiseForLang(getTodayKey()); if (!p) return;
+  const url = location.origin + location.pathname + '?dia=' + getTodayKey(), text = `${p.title}\n${p.verse}`;
+  if (navigator.share) { try { await navigator.share({ title: L('title'), text, url }); } catch (e) {} return; }
+  open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
 }
 
 // ─── Lectura en audio ────────────────────────────────────────────
@@ -1044,11 +483,11 @@ function setAudioState(s) {
   const label = document.getElementById('audio-label');
   if (!btn) return;
   if (s === 'playing') {
-    icon.textContent = '⏸'; label.textContent = L('pause_label'); btn.classList.add('playing');
+    icon.setAttribute('d','M6 5h4v14H6zM14 5h4v14h-4z'); label.textContent = L('pause_label'); btn.classList.add('playing');
   } else if (s === 'paused') {
-    icon.textContent = '▶'; label.textContent = L('resume_label'); btn.classList.remove('playing');
+    icon.setAttribute('d','M7 4.5v15l12.5-7.5z'); label.textContent = L('resume_label'); btn.classList.remove('playing');
   } else {
-    icon.textContent = '🔊'; label.textContent = L('listen_label'); btn.classList.remove('playing');
+    icon.setAttribute('d','M7 4.5v15l12.5-7.5z'); label.textContent = L('listen_label'); btn.classList.remove('playing');
   }
 }
 
@@ -1120,6 +559,8 @@ function toggleAudio() {
 }
 
 // ─── Init ─────────────────────────────────────────────────────────
+size(0);
+paint(getTodayKey());
 applyLangUI();
 loadPromesas();
 </script>
